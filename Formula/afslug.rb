@@ -5,23 +5,23 @@ class Afslug < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.9.3/afslug-v0.9.3-aarch64-apple-darwin.tar.gz"
-      sha256 "b51e1a0ea7c3eca7294f8c01783dd5d40e33d968d43da4eb8864d0e2eb3721d2"
+      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.10.0/afslug-v0.10.0-aarch64-apple-darwin.tar.gz"
+      sha256 "cf57cf29d1dfcd49155f8bc6c05939cea92fcd0000664b060c8bef609f5f79ff"
     end
     on_intel do
-      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.9.3/afslug-v0.9.3-x86_64-apple-darwin.tar.gz"
-      sha256 "5a825337e9d878f1fcd975601672682e944edbf0b26ce5050b829abd05147af5"
+      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.10.0/afslug-v0.10.0-x86_64-apple-darwin.tar.gz"
+      sha256 "850716fa741b5ab06e6dcb7c62ffb6e17033fd0e78484be097b4a5d22729b342"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.9.3/afslug-v0.9.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9eb741c0972670025a4810d2d97632c41fae980b825d9efe6bcb4faa6a56b2bd"
+      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.10.0/afslug-v0.10.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3470e5ec83a8a085e21a5a623f434b0517ba94b21c65681798aadb2a6bb38fe0"
     end
     on_intel do
-      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.9.3/afslug-v0.9.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b952ec7d9806757ae31960b41a01fc45c32b72d911ce26421a3108c9dff7d638"
+      url "https://github.com/agentfirstkit/agent-first-slug/releases/download/v0.10.0/afslug-v0.10.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e8fbf6bcf3afb20a3098981ab995b0cf69d3a240446a0bb312a9abfaf733eb92"
     end
   end
 
