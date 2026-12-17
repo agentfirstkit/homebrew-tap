@@ -7,7 +7,6 @@ import re
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 FORMULA_DIR = ROOT / "Formula"
 README = ROOT / "README.md"
@@ -64,7 +63,9 @@ def validate_downloads(path: Path, text: str) -> None:
         if os_block is not None and stripped == "end":
             if line == "    end" and leaf is not None:
                 if set(downloads[leaf]) != {"url", "sha256"}:
-                    fail(f"{location}: {leaf[0]}/{leaf[1]} needs exactly one url and sha256")
+                    fail(
+                        f"{location}: {leaf[0]}/{leaf[1]} needs exactly one url and sha256"
+                    )
                 leaf = None
             elif line == "  end" and leaf is None:
                 os_block = None
@@ -88,13 +89,19 @@ def validate_downloads(path: Path, text: str) -> None:
             else:
                 # Match a supported target suffix instead of splitting on
                 # hyphens, which also occur in pre-release version strings.
-                stem = re.search(rf'/{re.escape(name)}-v([^/"]+)\.(?:tar\.gz|zip)$', value)
+                stem = re.search(
+                    rf'/{re.escape(name)}-v([^/"]+)\.(?:tar\.gz|zip)$', value
+                )
                 if stem is None:
                     fail(f"{location}: download URL must name a {name} release archive")
                 stem = stem.group(1)
-                target = next((target for target in TARGETS if stem.endswith(f"-{target}")), None)
+                target = next(
+                    (target for target in TARGETS if stem.endswith(f"-{target}")), None
+                )
                 if target != LEAF_TARGETS[leaf]:
-                    fail(f"{location}: {leaf[0]}/{leaf[1]} URL must target {LEAF_TARGETS[leaf]}")
+                    fail(
+                        f"{location}: {leaf[0]}/{leaf[1]} URL must target {LEAF_TARGETS[leaf]}"
+                    )
                 versions.add(stem[: -len(target) - 1])
             continue
 
@@ -113,7 +120,9 @@ def validate_downloads(path: Path, text: str) -> None:
     if set(downloads) != set(LEAF_TARGETS):
         fail(f"{path}: expected exactly the four OS/architecture leaf blocks")
     if len(versions) != 1:
-        fail(f"{path}: downloads name {len(versions)} different versions: {sorted(versions)}")
+        fail(
+            f"{path}: downloads name {len(versions)} different versions: {sorted(versions)}"
+        )
 
 
 def main() -> int:
@@ -137,7 +146,9 @@ def main() -> int:
         # four URLs naming four different versions a failure here rather than a
         # formula that installs one platform's binary under another's number.
         if re.search(r'^  version "', text, re.MULTILINE):
-            fail(f"{path}: `version` is redundant with the download URL and fails `brew audit --strict`")
+            fail(
+                f"{path}: `version` is redundant with the download URL and fails `brew audit --strict`"
+            )
 
         validate_downloads(path, text)
 
@@ -145,7 +156,11 @@ def main() -> int:
         if len(test) != 2 or "  end\nend\n" not in test[1]:
             fail(f"{path}: missing test block")
         test_body = test[1].split("  end\nend\n", 1)[0]
-        meaningful = [line for line in test_body.splitlines() if line.strip() and "--version" not in line]
+        meaningful = [
+            line
+            for line in test_body.splitlines()
+            if line.strip() and "--version" not in line
+        ]
         if not meaningful:
             fail(f"{path}: test only checks --version")
         command = f"brew install agentfirstkit/tap/{name}"
