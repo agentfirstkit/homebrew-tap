@@ -47,7 +47,7 @@ class Afui < Formula
       assert_equal "disabled", event.fetch("result").fetch("status")
       manifest = JSON.parse((testpath/".afui/frontends/inspector/panel/frontend.json").read)
       assert_equal "smoke", manifest.fetch("frontend_id")
-      assert_equal "1", manifest.fetch("ui_api_version")
+      assert_equal "1.0", manifest.fetch("ui_api_version")
     ensure
       ENV["AFUI_CONFIG_DIR"] = previous_config
       ENV["AFUI_SAFE_MODE"] = previous_safe_mode
