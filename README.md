@@ -20,6 +20,6 @@ Intel Linux.
 | [afpay](Formula/afpay.rb) | `brew install agentfirstkit/tap/afpay` | Policy-controlled payments across multiple wallet networks |
 | [afpdf](Formula/afpdf.rb) | `brew install agentfirstkit/tap/afpdf` | Article text, structure, and images recovered from PDF layouts |
 | [afpsql](Formula/afpsql.rb) | `brew install agentfirstkit/tap/afpsql` | Structured PostgreSQL access with explicit read and write modes; also installs `afpsql-readonly` |
-| [afui](Formula/afui.rb) | `brew install agentfirstkit/tap/afui` | Typed local interfaces for agent workflows needing human input |
+| [afui](Formula/afui.rb) | `brew install agentfirstkit/tap/afui` | Interfaces agents describe by meaning to work with people live |
 
 <!-- Generated from the package channel policy; do not edit by hand. -->
