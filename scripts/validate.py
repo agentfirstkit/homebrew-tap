@@ -16,7 +16,13 @@ LEAF_TARGETS = {
     ("on_linux", "on_arm"): "aarch64-unknown-linux-gnu",
     ("on_linux", "on_intel"): "x86_64-unknown-linux-gnu",
 }
-TARGETS = set(LEAF_TARGETS.values())
+# A formula lists the Linux archives its release shipped, linked against glibc or
+# statically against musl, never one of each.
+MUSL_TARGETS = {
+    leaf: target.replace("-linux-gnu", "-linux-musl")
+    for leaf, target in LEAF_TARGETS.items()
+}
+TARGETS = {*LEAF_TARGETS.values(), *MUSL_TARGETS.values()}
 
 
 def fail(message: str) -> None:
@@ -32,6 +38,7 @@ def validate_downloads(path: Path, text: str) -> None:
     seen_os: set[str] = set()
     downloads: dict[tuple[str, str], dict[str, str]] = {}
     versions: set[str] = set()
+    libcs: set[str] = set()
     in_method = False
 
     for line_number, line in enumerate(text.splitlines(), 1):
@@ -98,11 +105,13 @@ def validate_downloads(path: Path, text: str) -> None:
                 target = next(
                     (target for target in TARGETS if stem.endswith(f"-{target}")), None
                 )
-                if target != LEAF_TARGETS[leaf]:
+                if target not in (LEAF_TARGETS[leaf], MUSL_TARGETS[leaf]):
                     fail(
                         f"{location}: {leaf[0]}/{leaf[1]} URL must target {LEAF_TARGETS[leaf]}"
                     )
                 versions.add(stem[: -len(target) - 1])
+                if leaf[0] == "on_linux":
+                    libcs.add(target.rsplit("-", 1)[1])
             continue
 
         if os_block is not None:
@@ -119,6 +128,8 @@ def validate_downloads(path: Path, text: str) -> None:
         fail(f"{path}: unclosed platform block")
     if set(downloads) != set(LEAF_TARGETS):
         fail(f"{path}: expected exactly the four OS/architecture leaf blocks")
+    if len(libcs) != 1:
+        fail(f"{path}: Linux downloads mix libcs: {sorted(libcs)}")
     if len(versions) != 1:
         fail(
             f"{path}: downloads name {len(versions)} different versions: {sorted(versions)}"
