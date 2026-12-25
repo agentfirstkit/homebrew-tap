@@ -5,23 +5,23 @@ class Afdata < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.44.0/afdata-v0.44.0-aarch64-apple-darwin.tar.gz"
-      sha256 "c6c34107d123dbbde3e211d0d8ae43fc955edbd77effd9018ce295098a558055"
+      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.45.0/afdata-v0.45.0-aarch64-apple-darwin.tar.gz"
+      sha256 "591cc82ab978c0524bf75fb1a4f0f56beec32fc38134f0a50dac505142c7b900"
     end
     on_intel do
-      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.44.0/afdata-v0.44.0-x86_64-apple-darwin.tar.gz"
-      sha256 "7a2037f3926b3722e840c69a08310da2d20a98c8e5651c4e68aa7e2bd1092138"
+      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.45.0/afdata-v0.45.0-x86_64-apple-darwin.tar.gz"
+      sha256 "566693bafb096a8d493120a3358c7f205ae065554dfb5a7e693da569ede01ad1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.44.0/afdata-v0.44.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "653675225c33d15f6b1afd6aeccf3fdfc45d6e3a070cbf9908f9c5fe77ceb25e"
+      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.45.0/afdata-v0.45.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "33600c5aedc8cec428c01c52c39bebfb366042f2231a5f61b83e81c8fee3bc6c"
     end
     on_intel do
-      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.44.0/afdata-v0.44.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fa42e2c041ee43e866ecd5b32813d3e759814902a0c425e35b1dccd942989ba8"
+      url "https://github.com/agentfirstkit/agent-first-data/releases/download/v0.45.0/afdata-v0.45.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7b1514a0a2e3a22fd3ea1833e1b2b47105fd2eadcff8bb687596711bee13ec1e"
     end
   end
 
